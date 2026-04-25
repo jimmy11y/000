@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="0111 - Multi-Model AI Interface powered by Together AI" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>0111 - Together AI Playground</title>
+    <script>
+      (function() {
+        // DevTools detection
+        const threshold = 160;
+        let devtoolsOpen = false;
+        const check = function() {
+          const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+          const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+          if (widthThreshold || heightThreshold) {
+            if (!devtoolsOpen) {
+              devtoolsOpen = true;
+              console.clear();
+              console.log('%cStop!', 'color: red; font-size: 40px; font-weight: bold;');
+              console.log('%cThis is a protected interface. Unauthorized access is prohibited.', 'color: #666; font-size: 14px;');
+            }
+          } else {
+            devtoolsOpen = false;
+          }
+        };
+        setInterval(check, 1000);
+
+        // Debugger trap
+        const trap = function() {
+          const start = performance.now();
+          debugger;
+          const end = performance.now();
+          if (end - start > 100) {
+            window.location.reload();
+          }
+        };
+        setInterval(trap, 2000);
+
+        // Context menu disable on landing (handled by React)
+        // Keyboard shortcut protection
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U')) {
+            e.preventDefault();
+            return false;
+          }
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
